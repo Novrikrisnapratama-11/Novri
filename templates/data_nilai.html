@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+*{
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+
+form {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1100px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+    text-align: left;
+}
+
+th {
+    background-color: #007bff;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f6fc;
+}
+
+tr:hover {
+    background-color: #eaf3ff;
+}
+
+button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+.btn-update {
+    background-color: #28a745;
+    color: #fff;
+}
+
+
+.btn-delete {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+
+.btn-back {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+
+button:hover {
+    opacity: 0.9;
+}
+
+
+.no-data {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    form {
+        padding: 20px;
+    }
+}
+    </style>
+</head>
+<body>
+   <form action="/data_nilai">
+         <table>
+            <tr>
+                <th>Id Nilai</th>
+                <th>Nis</th>
+                <th>Id Mapel</th>
+                <th>Nilai Tugas</th>
+                <th>Nilai Uts</th>
+                <th>Nilai Uas</th>
+                <th>Nilai Akhir</th>
+                <th>Deskripsi</th>
+                <th>Semester</th>
+                <th>Tahun Ajaran</th>
+                <th>Aksi</th>
+            </tr>
+
+            {% if siswa %}
+                {% for s in siswa %}
+                <tr>
+                    <td>{{ s.id_nilai }}</td>
+                    <td>{{ s.nis }}</td>
+                    <td>{{ s.id_mapel }}</td>
+                    <td>{{ s.nilai_tugas }}</td>
+                    <td>{{ s.nilai_uts }}</td>
+                    <td>{{ s.nilai_uas }}</td>
+                    <td>{{ s.nilai_akhir }}</td>
+                    <td>{{ s.deskripsi }}</td>
+                    <td>{{ s.semester }}</td>
+                    <td>{{ s.tahun_ajaran }}</td>
+                    <td>
+                            <form action="{{ url_for('edit_form', nis=s.nis) }}" method="get" style="display:inline;">
+                                <button type="submit">Update</button>
+                            </form>
+                        <button><a href="{{url_for('Hapus', nis=s.nis)}}" class="Hapus" onclick="return confirm('Yakin Inggin Menghapus Data Ini')">Hapus</a></button>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr><td colspan="4" style="text-align: center;">Data Tidak Ditemukan</td></tr>
+            {% endif %}        
+    </table>
+    <button><a href="{{url_for('index')}}">Kembali ke form</a></button>
+   </form>
+</body>
+</html>

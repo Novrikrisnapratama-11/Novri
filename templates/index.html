@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Nilai Siswa</title>
+    <style>
+        * {
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .flash div {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px 15px;
+            border-radius: 6px;
+            width: fit-content;
+            margin: 10px auto;
+            border: 1px solid #c3e6cb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            margin: 20px auto;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 10px 8px;
+            border: 1px solid #ddd;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #007bff;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #eef3f8;
+        }
+
+        button {
+            padding: 6px 10px;
+            margin: 2px;
+            border: none;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        a:nth-child(1) button {
+            background-color: #ffc107; 
+            color: #000;
+        }
+
+        a:nth-child(1) button:hover {
+            background-color: #e0a800;
+        }
+
+        a:nth-child(2) button {
+            background-color: #dc3545; 
+        }
+
+        a:nth-child(2) button:hover {
+            background-color: #bd2130;
+        }
+
+        a:nth-child(3) button {
+            background-color: #28a745; 
+        }
+
+        a:nth-child(3) button:hover {
+            background-color: #218838;
+        }
+
+        center > a > button {
+            margin-top: 15px;
+            padding: 10px 18px;
+            font-size: 14px;
+            background-color: #007bff;
+        }
+
+        center > a > button:hover {
+            background-color: #0056b3;
+        }
+
+        td[colspan] {
+            padding: 20px;
+            font-style: italic;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<center>
+    <h2>Daftar Data Nilai Siswa</h2>
+
+    <div class="flash">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div>{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+</center>
+
+<table>
+    <tr>
+        <th>ID Nilai</th>
+        <th>NIS</th>
+        <th>Nama</th>
+        <th>Mapel</th>
+        <th>Tugas</th>
+        <th>UTS</th>
+        <th>UAS</th>
+        <th>Nilai Akhir</th>
+        <th>Deskripsi</th>
+        <th>Semester</th>
+        <th>Tahun Ajaran</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% if siswa %}
+        {% for s in siswa %}
+        <tr>
+            <td>{{ s.id_nilai }}</td>
+            <td>{{ s.nis }}</td>
+            <td>{{ s.nama }}</td>
+            <td>{{ s.nama_mapel }}</td>
+            <td>{{ s.nilai_tugas }}</td>
+            <td>{{ s.nilai_uts }}</td>
+            <td>{{ s.nilai_uas }}</td>
+            <td>{{ s.nilai_akhir }}</td>
+            <td>{{ s.deskripsi }}</td>
+            <td>{{ s.semester }}</td>
+            <td>{{ s.tahun_ajaran }}</td>
+           <td>
+                <a href="{{ url_for('edit', id_nilai=s.id_nilai) }}">
+                <button>Edit</button>
+                </a>
+
+                <a href="{{ url_for('Hapus', id_nilai=s.id_nilai) }}"
+                onclick="return confirm('Yakin ingin menghapus data ini?')">
+                <button>Hapus</button>
+                </a>
+
+                <a href="{{ url_for('cetak_rapor', nis=s.nis) }}" target="_blank">
+                Cetak
+                </a>
+            </td>
+
+        </tr>
+        {% endfor %}
+    {% else %}
+        <tr>
+            <td colspan="12">Data tidak ditemukan</td>
+        </tr>
+    {% endif %}
+</table>
+
+<center>
+    <a href="{{ url_for('Tambah') }}">
+        <button>+ Tambah Data</button>
+    </a>
+</center>
+
+</body>
+</html>

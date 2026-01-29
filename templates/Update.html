@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah</title>
+    <style>
+        * {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background-color: #f4f6f8;
+        padding: 40px;
+    }
+
+    form {
+        background-color: #ffffff;
+        width: 420px;
+        margin: auto;
+        padding: 25px 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    td {
+        padding: 8px 0;
+    }
+
+    td:first-child {
+        width: 40%;
+        font-weight: bold;
+        color: #333;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    input[readonly] {
+        background-color: #e9ecef;
+        cursor: not-allowed;
+    }
+
+    select {
+        background-color: #fff;
+    }
+
+    button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    </style>
+</head>
+<body>
+    
+    <form method="POST" action="/update">
+
+    <input type="hidden" name="id_nilai" value="{{ siswa_edit.id_nilai }}">
+
+    <table>
+        <tr>
+            <td>NIS</td>
+            <td>
+                <input type="number" value="{{ siswa_edit.nis }}" readonly>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Nilai Tugas</td>
+            <td>
+                <input type="number" name="nilai_tugas" value="{{ siswa_edit.nilai_tugas }}">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Nilai UTS</td>
+            <td>
+                <input type="number" name="nilai_uts" value="{{ siswa_edit.nilai_uts }}">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Nilai UAS</td>
+            <td>
+                <input type="number" name="nilai_uas" value="{{ siswa_edit.nilai_uas }}">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Deskripsi</td>
+            <td>
+                <input type="text" name="deskripsi" value="{{ siswa_edit.deskripsi }}">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Semester</td>
+            <td>
+                <select name="semester">
+                    <option value="1 Ganjil" {% if siswa_edit.semester == '1 Ganjil' %}selected{% endif %}>1 Ganjil</option>
+                    <option value="2 Genap" {% if siswa_edit.semester == '2 Genap' %}selected{% endif %}>2 Genap</option>
+                </select>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Tahun Ajaran</td>
+            <td>
+                <input type="text" name="tahun_ajaran" value="{{ siswa_edit.tahun_ajaran }}">
+            </td>
+        </tr>
+    </table>
+
+    <button type="submit">Simpan</button>
+</form>
+
+
+</body>
+</html>
